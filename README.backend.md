@@ -7,13 +7,12 @@ Django serves the account, training profile, plan, and workout APIs. Use the sha
 From the repository root, using PowerShell:
 
 ```powershell
-Set-Location backend
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (!(Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
-In the dedicated Supabase development project, disable the **Data API**. Open **Connect → Session pooler**, copy the PostgreSQL URI, and fill in the database password. Percent-encode reserved password characters. Save it as `DATABASE_URL` in the ignored `backend/.env`. Django uses TLS for Supabase hosts. To verify the server certificate and hostname, also set `PGSSLROOTCERT` to the CA bundle for the connection. [Connect to PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Configure the Data API](https://supabase.com/docs/guides/api/securing-your-api)
+In the dedicated Supabase development project, disable the **Data API**. Open **Connect → Session pooler**, copy the PostgreSQL URI, and fill in the database password. Percent-encode reserved password characters. Save it as `DATABASE_URL` in the ignored root `.env` or in Django's process environment. Django uses TLS for Supabase hosts. To verify the server certificate and hostname, also set `PGSSLROOTCERT` to the CA bundle for the connection. [Connect to PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Configure the Data API](https://supabase.com/docs/guides/api/securing-your-api)
 
 ```powershell
 .venv/Scripts/python manage.py migrate
@@ -21,13 +20,13 @@ In the dedicated Supabase development project, disable the **Data API**. Open **
 .venv/Scripts/python manage.py runserver
 ```
 
-Run migrations from one checkout when the schema changes. Each teammate can run Django locally against the same test database if they need backend access. For browser-only testing, give the frontend teammate a reachable Django API URL and let them register a test account. Keep the database URI in Django's environment. To host a shared preview, use HTTPS with a real secret key, SMTP, and `DJANGO_DEBUG=0`. Set `DJANGO_PROXY_COUNT` to the number of trusted proxies in front of Django, and have the proxy set trusted forwarded headers. Serve frontend and API from one origin or use a same-origin development proxy for cookie authentication.
+Run migrations from one checkout when the schema changes. Each teammate can run Django locally against the same test database if they need backend access. For browser-only testing, give the frontend teammate a reachable Django API URL and let them register a test account. To host a shared preview, use HTTPS with a real secret key, SMTP, and `DJANGO_DEBUG=0`. Set `DJANGO_PROXY_COUNT` to the number of trusted proxies in front of Django, and have the proxy set trusted forwarded headers. Serve only the frontend assets from the static document root and route API requests to Django through the same origin for cookie authentication.
 
 When running locally without SMTP, Django writes verification and reset links to the backend console. The frontend email forms should take `uid` and `token` from the query string and submit them to the corresponding API endpoint. Configure `DJANGO_FRONTEND_URL` to point to the frontend that serves these pages. To give a teammate a preverified sandbox account, run `python manage.py seed_demo --email trainee@example.test --phone 09123456789` with an unused test number. Share the generated password privately.
 
 ## Frontend handoff
 
-The OpenAPI contract is at `/api/v1/schema/`. Generate a standalone copy with `python manage.py spectacular --file openapi.yaml --validate` from `backend/`. Requests and responses are JSON.
+The OpenAPI contract is at `/api/v1/schema/`. Generate a standalone copy from the repository root with `python manage.py spectacular --file openapi.yaml --validate`. Requests and responses are JSON.
 
 1. Fetch `GET /api/v1/auth/csrf/`. Keep the `csrf_token` and send it as the `X-CSRFToken` header on writes. Preserve cookies with `credentials: "include"` when running the frontend from another configured origin. Fetch a new token after login. Register with `full_name`, `email`, `phone`, and `password`. Verify through `POST /api/v1/auth/verify-email/`. Log in with `identifier` and `password`.
 2. Save the profile with `PUT /api/v1/profile/`. Example:

@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "drf_spectacular",
-    "training",
+    "training.apps.TrainingConfig",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -53,6 +53,7 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "hamfit.urls"
 WSGI_APPLICATION = "hamfit.wsgi.application"
+ASGI_APPLICATION = "hamfit.asgi.application"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
     "APP_DIRS": True,
@@ -70,7 +71,7 @@ if os.getenv("HAMFIT_TESTING") == "1":
 else:
     database_url = os.getenv("DATABASE_URL")
     if not database_url or urlsplit(database_url).scheme not in {"postgres", "postgresql"}:
-        raise ImproperlyConfigured("Set DATABASE_URL to the PostgreSQL URI in backend/.env.")
+        raise ImproperlyConfigured("Set DATABASE_URL to the PostgreSQL URI in the repository root .env.")
     database = dj_database_url.parse(database_url, conn_max_age=0)
     if database["HOST"].endswith(".supabase.com") or database["HOST"].endswith(".supabase.co"):
         options = database.setdefault("OPTIONS", {})
