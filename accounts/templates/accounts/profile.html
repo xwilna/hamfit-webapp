@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}اطلاعات بدنی | حام فیت{% endblock %}
+{% block body_class %}profile-page{% endblock %}
+
+{% block header %}
+<header class="site-header profile-header">
+  <a class="brand" href="{% url 'core:home' %}">
+    <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت" width="42" height="42">
+    <span>HAM<span>FIT</span></span>
+  </a>
+  <div class="header-progress">
+    <span>تکمیل پروفایل</span>
+    <div class="progress-bar-mini"><i style="width:{{ profile_progress|default:66 }}%"></i></div>
+    <b>{{ profile_step|default:"۲" }} از ۳</b>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+      <span class="theme-icon-light">☀</span>
+      <span class="theme-icon-dark">☾</span>
+    </button>
+    <a class="exit-link" href="{% url 'workouts:dashboard' %}">بازگشت <span>↗</span></a>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="profile-main">
+  <div class="page-intro">
+    <span class="eyebrow"><span class="pulse-dot"></span> قدم بعدی برای برنامه شخصی تو</span>
+    <h1>بدنت رو <span>بهتر بشناسیم.</span></h1>
+    <p>چندتا اطلاعات کوتاه وارد کن تا حام فیت بتونه برنامه مناسب‌تری برات آماده کنه.</p>
+  </div>
+
+  <form method="post" action="{% url 'accounts:profile' %}" id="profileForm" class="profile-card" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="form-errors" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">♙</span>
+        <div><h2>اطلاعات پایه</h2><p>مشخصات فعلی خودت رو وارد کن.</p></div>
+      </div>
+      <div class="fields-grid">
+        <div class="field">
+          <label for="id_age">سن <small>(سال)</small></label>
+          <div class="unit-input">
+            <input id="id_age" name="age" type="number" min="13" max="100" placeholder="مثلاً ۲۲" required
+                   value="{{ form.age.value|default:profile.age|default:'' }}">
+            <span>سال</span>
+          </div>
+          {% if form.age.errors %}<small class="error">{{ form.age.errors.0 }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="id_height">قد <small>(سانتی‌متر)</small></label>
+          <div class="unit-input">
+            <input id="id_height" name="height" type="number" min="100" max="230" placeholder="مثلاً ۱۸۰" required
+                   value="{{ form.height.value|default:profile.height|default:'' }}">
+            <span>cm</span>
+          </div>
+          {% if form.height.errors %}<small class="error">{{ form.height.errors.0 }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="id_weight">وزن <small>(کیلوگرم)</small></label>
+          <div class="unit-input">
+            <input id="id_weight" name="weight" type="number" min="30" max="250" step="0.1" placeholder="مثلاً ۷۵" required
+                   value="{{ form.weight.value|default:profile.weight|default:'' }}">
+            <span>kg</span>
+          </div>
+          {% if form.weight.errors %}<small class="error">{{ form.weight.errors.0 }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="id_training_days">روزهای تمرین در هفته</label>
+          <div class="unit-input">
+            <input id="id_training_days" name="training_days" type="number" min="1" max="7" placeholder="مثلاً ۴" required
+                   value="{{ form.training_days.value|default:profile.training_days|default:'4' }}">
+            <span>روز</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">◎</span>
+        <div><h2>هدفت چیه؟</h2><p>مهم‌ترین چیزی که می‌خوای بهش برسی رو انتخاب کن.</p></div>
+      </div>
+      <div class="goal-grid">
+        {% with current_goal=form.goal.value|default:profile.goal|default:"" %}
+        <label class="goal-option">
+          <input type="radio" name="goal" value="muscle_gain" {% if current_goal == "muscle_gain" %}checked{% endif %} required>
+          <span class="goal-card"><i>↗</i><b>عضله‌سازی</b><small>افزایش حجم و قدرت عضلات</small><em>✓</em></span>
+        </label>
+        <label class="goal-option">
+          <input type="radio" name="goal" value="fat_loss" {% if current_goal == "fat_loss" %}checked{% endif %}>
+          <span class="goal-card"><i>⌁</i><b>کاهش چربی</b><small>کاهش چربی و حفظ عضله</small><em>✓</em></span>
+        </label>
+        <label class="goal-option">
+          <input type="radio" name="goal" value="fitness" {% if current_goal == "fitness" or not current_goal %}checked{% endif %}>
+          <span class="goal-card"><i>✦</i><b>تناسب اندام</b><small>سلامت و آمادگی جسمانی</small><em>✓</em></span>
+        </label>
+        <label class="goal-option">
+          <input type="radio" name="goal" value="strength" {% if current_goal == "strength" %}checked{% endif %}>
+          <span class="goal-card"><i>ϟ</i><b>افزایش قدرت</b><small>قوی‌تر شدن در تمرینات</small><em>✓</em></span>
+        </label>
+        {% endwith %}
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">▤</span>
+        <div><h2>سطح تمرینت چقدره؟</h2><p>با توجه به تجربه فعلیت انتخاب کن.</p></div>
+      </div>
+      <div class="choice-row level-options">
+        {% with current_level=form.level.value|default:profile.level|default:"beginner" %}
+        <label class="choice">
+          <input type="radio" name="level" value="beginner" {% if current_level == "beginner" %}checked{% endif %}>
+          <span><b>مبتدی</b><small>تازه شروع کردم</small></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="level" value="intermediate" {% if current_level == "intermediate" %}checked{% endif %}>
+          <span><b>متوسط</b><small>تجربه تمرین دارم</small></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="level" value="advanced" {% if current_level == "advanced" %}checked{% endif %}>
+          <span><b>پیشرفته</b><small>تمرین منظم و حرفه‌ای</small></span>
+        </label>
+        {% endwith %}
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">⌂</span>
+        <div><h2>کجا تمرین می‌کنی؟</h2><p>برنامه بر اساس امکاناتی که در دسترس داری تنظیم می‌شه.</p></div>
+      </div>
+      <div class="choice-row training-place-options">
+        {% with place=form.training_place.value|default:profile.training_place|default:"gym" %}
+        <label class="choice">
+          <input type="radio" name="training_place" value="gym" {% if place == "gym" %}checked{% endif %}>
+          <span><b>باشگاه</b><small>دستگاه، هالتر و دمبل</small></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="training_place" value="home" {% if place == "home" %}checked{% endif %}>
+          <span><b>خانه</b><small>وزن بدن و تجهیزات در دسترس</small></span>
+        </label>
+        {% endwith %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="button button-primary submit-button" type="submit">
+        ذخیره و دریافت برنامه <span>←</span>
+      </button>
+    </div>
+  </form>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="auth-footer">
+  <span>© {% now "Y" %} حام فیت</span>
+  <span>قوی‌تر شو؛ با برنامه، با حام فیت.</span>
+</footer>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}
