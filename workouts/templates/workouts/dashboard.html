@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}داشبورد من | حام فیت{% endblock %}
+{% block body_class %}member-page{% endblock %}
+
+{% block header %}
+{% include "partials/member_header.html" %}
+{% endblock %}
+
+{% block content %}
+<main class="member-main">
+  <section class="welcome-row">
+    <div>
+      <span class="eyebrow"><span class="pulse-dot"></span> پنل اختصاصی حام فیت</span>
+      <h1>سلام، <span id="userName">{{ user.first_name|default:user.username|default:"قهرمان" }}</span>! 👋</h1>
+      <p>آماده‌ای امروز یه قدم به هدفت نزدیک‌تر بشی؟</p>
+    </div>
+    <a class="button button-primary edit-profile" href="{% url 'workouts:workout' %}">رفتن به تمرین <span>←</span></a>
+  </section>
+
+  <section class="summary-grid" aria-label="خلاصه اطلاعات">
+    <article class="summary-card">
+      <div class="summary-top"><span>وزن فعلی</span><i>⌁</i></div>
+      <strong><span id="weightValue">{{ current_weight|default:"—" }}</span><small>کیلوگرم</small></strong>
+      <p>آخرین وزن ثبت‌شده</p>
+    </article>
+    <article class="summary-card">
+      <div class="summary-top"><span>قد</span><i>↕</i></div>
+      <strong><span id="heightValue">{{ height|default:"—" }}</span><small>سانتی‌متر</small></strong>
+      <p>اطلاعات پروفایل</p>
+    </article>
+    <article class="summary-card">
+      <div class="summary-top"><span>روز تمرین</span><i>▦</i></div>
+      <strong><span id="daysValue">{{ training_days|default:"۴" }}</span><small>روز در هفته</small></strong>
+      <p>برنامه هفتگی انتخابی</p>
+    </article>
+    <article class="summary-card">
+      <div class="summary-top"><span>هدف تمرینی</span><i>✦</i></div>
+      <strong><span id="goalValue">{{ current_goal|default:"تناسب اندام" }}</span></strong>
+      <p>هدف فعلی تو</p>
+    </article>
+  </section>
+
+  <section class="dashboard-layout" id="progress">
+    <div class="main-column">
+      <article class="panel weekly-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">THIS WEEK</span><h2>هفته جاری</h2></div>
+          <span class="week-progress"><b id="weekCompleted">{{ weekly_completed|default:"0" }}</b> از <b id="weekTarget">{{ weekly_target|default:"4" }}</b></span>
+        </div>
+        <div class="week-grid" id="weekGrid" role="list">
+          {% for day in week_days|default_if_none:"" %}
+          <!-- Backend can pass week_days list -->
+          {% empty %}
+          <div class="week-day" data-day="0"><small>ش</small><b>۱</b></div>
+          <div class="week-day planned" data-day="1"><small>ی</small><b>۲</b></div>
+          <div class="week-day" data-day="2"><small>د</small><b>۳</b></div>
+          <div class="week-day planned" data-day="3"><small>س</small><b>۴</b></div>
+          <div class="week-day" data-day="4"><small>چ</small><b>۵</b></div>
+          <div class="week-day planned" data-day="5"><small>پ</small><b>۶</b></div>
+          <div class="week-day" data-day="6"><small>ج</small><b>۷</b></div>
+          {% endfor %}
+        </div>
+        <div class="progress-heading"><span>پیشرفت هفتگی</span><b id="weekPercent">{{ weekly_percent|default:"0" }}٪</b></div>
+        <div class="progress-track"><span id="weekBar" style="width:{{ weekly_percent|default:0 }}%"></span></div>
+      </article>
+
+      <article class="panel upcoming-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">NEXT SESSION</span><h2>تمرین پیش‌رو</h2></div>
+          <span class="session-chip" id="placeChip">{{ training_place_label|default:"باشگاه" }}</span>
+        </div>
+        <div class="upcoming-card">
+          <div class="workout-icon">✦</div>
+          <div class="workout-info">
+            <strong id="nextWorkoutTitle">{{ upcoming_workout.title|default:"تمرین بالاتنه" }}</strong>
+            <small id="nextWorkoutMeta">{{ upcoming_workout.meta|default:"۴ حرکت · حدود ۴۵ دقیقه" }}</small>
+          </div>
+          <a class="button button-primary button-small" href="{% url 'workouts:workout' %}">شروع <span>←</span></a>
+        </div>
+        <div class="workout-actions">
+          <form method="post" action="{% url 'workouts:complete' %}" id="completeForm" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="button button-primary" id="completeWorkout">✓ ثبت انجام تمرین</button>
+          </form>
+          <span id="workoutStatus" role="status">{{ workout_status|default:"هنوز تمرینی ثبت نکردی" }}</span>
+        </div>
+      </article>
+
+      <article class="panel recent-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">RECENT ACTIVITY</span><h2>فعالیت اخیر</h2></div>
+        </div>
+        <ul class="activity-list" id="activityList">
+          {% for item in recent_activity %}
+          <li>
+            <span class="act-icon">✓</span>
+            <div>
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.date }}</small>
+            </div>
+          </li>
+          {% empty %}
+          <li class="empty-state">هنوز فعالیتی ثبت نشده. اولین تمرینت رو انجام بده!</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+
+    <aside class="side-column">
+      <article class="panel goal-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">YOUR TARGET</span><h2>هدف تو</h2></div>
+          <span class="target-icon">◎</span>
+        </div>
+        <div class="goal-orbit">
+          <div>
+            <span>هدف اصلی</span>
+            <b id="goalLarge">{{ current_goal|default:"تناسب اندام" }}</b>
+          </div>
+        </div>
+        <p id="goalDescription">با استمرار و تمرین اصولی، قدم‌به‌قدم به هدفت نزدیک شو.</p>
+        <a href="{% url 'accounts:profile' %}" class="text-link">ویرایش هدف <span>←</span></a>
+      </article>
+
+      <article class="panel bmi-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">BODY MASS INDEX</span><h2>شاخص توده بدنی (BMI)</h2></div>
+          <span class="target-icon">⌁</span>
+        </div>
+        <div class="bmi-result">
+          <strong id="bmiValue">{{ bmi|default:"—" }}</strong>
+          <span id="bmiStatus">{{ bmi_category|default:"اطلاعات قد و وزن را وارد کن" }}</span>
+        </div>
+        <div class="bmi-scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="bmi-legend">
+          <span>کمبود وزن</span><span>محدوده معمول</span><span>اضافه وزن</span><span>چاقی</span>
+        </div>
+        <p class="bmi-note" id="bmiNote">
+          {% if not bmi_is_adult and age %}
+          برای زیر ۱۸ سال از نمودار رشد سنی استفاده شود؛ دسته‌بندی بزرگسالان اعمال نمی‌شود.
+          {% else %}
+          BMI فقط یک شاخص غربالگریه و به‌تنهایی تشخیص پزشکی یا معیار کامل تناسب اندام نیست.
+          {% endif %}
+        </p>
+      </article>
+
+      <article class="panel profile-mini">
+        <div class="panel-heading">
+          <div><span class="eyebrow">YOUR PROFILE</span><h2>مشخصات من</h2></div>
+          <span class="target-icon">♙</span>
+        </div>
+        <div class="profile-line"><span>سن</span><b id="ageValue">{{ age|default:"—" }}</b></div>
+        <div class="profile-line"><span>سطح تمرین</span><b id="levelValue">{{ level_label|default:"مبتدی" }}</b></div>
+        <div class="profile-line"><span>قد / وزن</span><b id="bodyValue">{% if height and current_weight %}{{ height }} cm / {{ current_weight }} kg{% else %}—{% endif %}</b></div>
+        <a href="{% url 'accounts:profile' %}" class="text-link">تکمیل یا ویرایش پروفایل <span>←</span></a>
+      </article>
+
+      <article class="motivation-card">
+        <span>✦</span>
+        <h3>هر تکرار،<br>یه قدم جلوتر.</h3>
+        <p>قرار نیست هر روز عالی باشی؛ فقط ادامه بده.</p>
+        <small>HAMFIT · STRONGER TOGETHER</small>
+      </article>
+    </aside>
+  </section>
+
+  <p class="demo-disclaimer">
+    {% if not backend_connected %}
+    این داشبورد در حال حاضر نسخه نمایشی فرانت‌اند است؛ اطلاعات و تمرین‌ها نمونه‌اند و هنوز از Django دریافت نمی‌شوند.
+    {% endif %}
+  </p>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="auth-footer">
+  <span>© {% now "Y" %} حام فیت</span>
+  <span>قوی‌تر شو؛ با برنامه، با حام فیت.</span>
+</footer>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

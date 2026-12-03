@@ -1,0 +1,136 @@
+/**
+ * HamFit Design System — Theme Variables
+ * Light theme is default. Dark theme activates via [data-theme="dark"]
+ */
+
+:root,
+[data-theme="light"] {
+  --bg: #f5fafb;
+  --panel: #ffffff;
+  --panel2: #eef5f7;
+  --text: #142b38;
+  --muted: #637985;
+  --cyan: #00bfc9;
+  --cyan2: #00d8d2;
+  --line: rgba(22, 65, 78, 0.13);
+  --shadow: 0 14px 42px rgba(25, 80, 92, 0.08);
+  --danger: #e66d79;
+  --success: #29b68b;
+  --warning: #f0b64b;
+  --font: 'Vazirmatn', Tahoma, sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #080d12;
+  --panel: #101820;
+  --panel2: #131e27;
+  --text: #f4f8fa;
+  --muted: #9aaab3;
+  --cyan: #00d9e8;
+  --cyan2: #57f3fa;
+  --line: rgba(255, 255, 255, 0.09);
+  --shadow: 0 14px 42px rgba(0, 0, 0, 0.35);
+  --danger: #e66d79;
+  --success: #29b68b;
+  --warning: #f0b64b;
+  color-scheme: dark;
+}
+
+/* Smooth theme transitions */
+html {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+body,
+.site-header,
+.auth-card,
+.panel,
+.summary-card,
+.feature-card,
+.dashboard-card {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.2s, transform 0.15s;
+}
+.theme-toggle:hover {
+  background: var(--panel);
+  transform: scale(1.05);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+[data-theme="light"] .theme-icon-dark { display: inline; }
+[data-theme="light"] .theme-icon-light { display: none; }
+[data-theme="dark"] .theme-icon-dark { display: none; }
+[data-theme="dark"] .theme-icon-light { display: inline; }
+
+/* Offline banner */
+.offline-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--warning);
+  color: #1a1a1a;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+}
+.offline-banner[hidden] {
+  display: none !important;
+}
+
+/* Toast container */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  pointer-events: auto;
+  animation: toast-in 0.3s ease;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

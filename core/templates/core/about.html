@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}درباره حام فیت{% endblock %}
+
+{% block content %}
+<section class="about-brand section-wrap" style="padding:60px 0 80px;">
+  <div class="about-brand-copy">
+    <span class="eyebrow">ABOUT HAMFIT</span>
+    <h1>درباره <span>حام فیت</span></h1>
+    <p>
+      حام فیت با رویکردی علمی و کاربردی کمک می‌کنه تمرینت رو بر اساس شرایط بدنی، هدف و امکاناتت بهتر برنامه‌ریزی کنی؛
+      از انتخاب حرکت تا شناخت عضلاتی که در هر تمرین درگیر می‌شن.
+    </p>
+    <div class="founder-card">
+      <div class="founder-mark">دح</div>
+      <div>
+        <small>بنیان‌گذار حام فیت</small>
+        <h3>دکتر حامد خدائی</h3>
+        <p>دارای دکترای علوم ورزشی</p>
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="https://hamfit.ir" target="_blank" rel="noopener">وب‌سایت حام فیت <b>@hamfit.ir ↗</b></a>
+      <a href="https://instagram.com/dr.hamedkhodaie" target="_blank" rel="noopener">پیج دکتر حامد خدائی <b>@dr.hamedkhodaie ↗</b></a>
+    </div>
+  </div>
+  <div class="about-brand-visual">
+    <div class="about-logo">
+      <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت">
+      <strong>HAM<span>FIT</span></strong>
+      <small>FITNESS · SCIENCE · PERFORMANCE</small>
+    </div>
+  </div>
+</section>
+{% endblock %}

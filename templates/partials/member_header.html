@@ -1,0 +1,28 @@
+{% load static %}
+<header class="site-header member-header">
+  <a class="brand" href="{% url 'core:home' %}">
+    <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت" width="42" height="42">
+    <span>HAM<span>FIT</span></span>
+  </a>
+  <nav class="member-nav" aria-label="ناوبری کاربر">
+    <a href="{% url 'workouts:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">داشبورد</a>
+    <a href="{% url 'workouts:workout' %}" class="{% if request.resolver_match.url_name == 'workout' %}active{% endif %}">برنامه تمرینی</a>
+    <a href="{% url 'workouts:dashboard' %}#progress">پیشرفت من</a>
+  </nav>
+  <div class="header-actions member-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+      <span class="theme-icon-light">☀</span>
+      <span class="theme-icon-dark">☾</span>
+    </button>
+    <a class="member-profile" href="{% url 'accounts:profile' %}">
+      <span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper|default:"H" }}</span>
+      <span>پروفایل من</span>
+      <b>⌄</b>
+    </a>
+    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form" style="display:inline;">
+      {% csrf_token %}
+      <button class="hamfit-logout" type="submit">خروج از حساب ↗</button>
+    </form>
+  </div>
+  <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" type="button">☰</button>
+</header>

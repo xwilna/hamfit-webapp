@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ثبت‌نام | حام فیت{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block header %}
+<header class="site-header auth-header">
+  <a class="brand" href="{% url 'core:home' %}">
+    <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت" width="42" height="42">
+    <span>HAM<span>FIT</span></span>
+  </a>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+      <span class="theme-icon-light">☀</span>
+      <span class="theme-icon-dark">☾</span>
+    </button>
+    <a class="login-link" href="{% url 'accounts:login' %}">ورود</a>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="auth-main">
+  <section class="auth-intro">
+    <span class="eyebrow"><span class="pulse-dot"></span> JOIN HAMFIT</span>
+    <h1>شروع مسیر <span>قوی‌تر شدن</span></h1>
+    <p>حساب کاربری بساز و برنامه تمرینی متناسب با خودت رو دریافت کن.</p>
+  </section>
+
+  <section class="auth-card">
+    <div class="auth-card-heading">
+      <span class="auth-icon">✦</span>
+      <h2>ساخت حساب کاربری</h2>
+      <p>اطلاعاتت رو وارد کن تا شروع کنیم.</p>
+    </div>
+
+    <form method="post" action="{% url 'accounts:register' %}" id="registerForm" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <label class="field-label" for="id_full_name">نام و نام خانوادگی</label>
+      <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input type="text" name="full_name" id="id_full_name" autocomplete="name"
+               placeholder="مثلاً علی رضایی" required value="{{ form.full_name.value|default:'' }}">
+      </div>
+
+      <label class="field-label" for="id_phone">شماره تلفن</label>
+      <div class="input-wrap">
+        <span class="input-icon">📱</span>
+        <input type="tel" name="phone" id="id_phone" autocomplete="tel"
+               placeholder="0912 345 6789" value="{{ form.phone.value|default:'' }}">
+      </div>
+
+      <label class="field-label" for="id_email">ایمیل</label>
+      <div class="input-wrap">
+        <span class="input-icon">✉</span>
+        <input type="email" name="email" id="id_email" autocomplete="email"
+               placeholder="you@example.com" required value="{{ form.email.value|default:'' }}">
+      </div>
+
+      <label class="field-label" for="id_password1">رمز عبور</label>
+      <div class="input-wrap">
+        <span class="input-icon">⌑</span>
+        <input type="password" name="password1" id="id_password1" autocomplete="new-password"
+               placeholder="حداقل ۸ کاراکتر" required>
+        <button class="password-toggle" type="button" aria-label="نمایش رمز عبور">◉</button>
+      </div>
+
+      <label class="field-label" for="id_password2">تکرار رمز عبور</label>
+      <div class="input-wrap">
+        <span class="input-icon">⌑</span>
+        <input type="password" name="password2" id="id_password2" autocomplete="new-password"
+               placeholder="رمز عبور را دوباره وارد کن" required>
+      </div>
+
+      <button class="button button-primary submit-button" type="submit">
+        ساخت حساب و ادامه <span>←</span>
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      قبلاً حساب داری؟ <a href="{% url 'accounts:login' %}">وارد شو</a>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="auth-footer">
+  <span>© {% now "Y" %} حام فیت</span>
+  <span>قوی‌تر شو؛ با برنامه، با حام فیت.</span>
+</footer>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock %}

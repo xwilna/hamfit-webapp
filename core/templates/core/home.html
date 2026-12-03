@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}حام فیت | تمرین، هوشمندتر از همیشه{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<section class="hero section-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> تمرین هوشمند، نتیجه واقعی</div>
+    <h1>نسخه‌ی قوی‌ترِ <span>خودت</span> رو بساز.</h1>
+    <p class="hero-description">
+      حام فیت با توجه به شرایط بدنی، هدف و روزهای آزادت، مسیر تمرینت رو مرتب می‌کنه.
+      کمتر سردرگم شو؛ هدفمندتر تمرین کن.
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary button-large" href="{% url 'accounts:register' %}">برنامه تمرینی من <span>←</span></a>
+      <a class="button button-ghost button-large" href="#how-it-works"><span class="play-icon">▶</span> چطور کار می‌کنه؟</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avatars"><i>H</i><i>F</i><i>+</i></div>
+      <div><strong>شروع از همین امروز</strong><small>برنامه‌ای متناسب با شرایط تو</small></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <!-- Visual dashboard mock retained from original design -->
+    <div class="hero-card">
+      <div class="hero-card-top">
+        <span>برنامه امروز</span>
+        <b>بالاتنه · ۴۵ دقیقه</b>
+      </div>
+      <div class="week-days">
+        <div><small>ش</small><b>۱</b></div>
+        <div class="active"><small>ی</small><b>۲</b></div>
+        <div><small>د</small><b>۳</b></div>
+        <div><small>س</small><b>۴</b></div>
+        <div><small>چ</small><b>۵</b></div>
+        <div><small>پ</small><b>۶</b></div>
+        <div><small>ج</small><b>۷</b></div>
+      </div>
+      <div class="workout-row">
+        <div class="workout-icon">✦</div>
+        <div class="workout-info"><strong>تمرین بالاتنه</strong><small>۴ حرکت · حدود ۴۵ دقیقه</small></div>
+        <span class="arrow-left">←</span>
+      </div>
+      <div class="progress-heading"><span>پیشرفت هفتگی</span><b>۲ از ۴ جلسه</b></div>
+      <div class="progress-track"><span style="width:50%"></span></div>
+      <div class="dashboard-foot"><span>ادامه بده؛ داری عالی پیش می‌ری</span><b>۵۰٪</b></div>
+    </div>
+    <div class="floating-chip chip-top"><span>⚡</span><div><b>برنامه شخصی تو</b><small>بر اساس اطلاعاتت</small></div></div>
+    <div class="floating-chip chip-bottom"><span class="heart">♥</span><div><b>هر قدم، یک پیشرفت</b><small>پیوستگی مهم‌تر از کماله</small></div></div>
+  </div>
+</section>
+
+<section class="metrics section-wrap" id="metrics">
+  <div><strong>۱۰۰٪</strong><span>متناسب با اطلاعات تو</span></div>
+  <div><strong>۳ مرحله</strong><span>تا دریافت برنامه تمرینی</span></div>
+  <div><strong>هر زمان</strong><span>قابل مشاهده و پیگیری</span></div>
+</section>
+
+<section class="features section-wrap" id="features">
+  <div class="section-heading">
+    <span class="eyebrow">امکانات</span>
+    <h2>چرا <span>حام فیت</span>؟</h2>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">⌁</div><span class="feature-number">۰۱</span>
+      <h3>برنامه متناسب با تو</h3>
+      <p>اطلاعاتت رو وارد کن تا برنامه تمرینی بر اساس شرایط و تعداد روزهای تمرینت دریافت کنی.</p>
+    </article>
+    <article class="feature-card featured">
+      <div class="feature-icon">▦</div><span class="feature-number">۰۲</span>
+      <h3>برنامه هفتگی مرتب</h3>
+      <p>روزهای تمرین و استراحتت رو یک‌جا ببین و برای هفته‌ات با خیال راحت برنامه‌ریزی کن.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">↗</div><span class="feature-number">۰۳</span>
+      <h3>پیگیری مسیر پیشرفت</h3>
+      <p>جلسه‌های انجام‌شده رو علامت بزن و قدم‌به‌قدم به هدف تمرینیت نزدیک‌تر شو.</p>
+    </article>
+  </div>
+</section>
+
+<section class="how section-wrap" id="how-it-works">
+  <div class="how-copy">
+    <span class="eyebrow">شروع ساده‌ست</span>
+    <h2>سه قدم تا شروع <span>تمرین هدفمند</span></h2>
+    <p>قرار نیست از همون اول همه‌چیز رو بدونی. حام فیت کمک می‌کنه نقطه شروع مناسب خودت رو پیدا کنی.</p>
+    <a class="text-link" href="{% url 'accounts:register' %}">بزن بریم <span>←</span></a>
+  </div>
+  <div class="steps">
+    <div class="step"><b>۱</b><div><h3>حساب کاربریت رو بساز</h3><p>ثبت‌نام کن تا برنامه‌ات مخصوص خودت باشه.</p></div></div>
+    <div class="step"><b>۲</b><div><h3>مشخصاتت رو وارد کن</h3><p>سن، قد، وزن و تعداد روزهای تمرینت رو مشخص کن.</p></div></div>
+    <div class="step"><b>۳</b><div><h3>برنامه‌ات رو دریافت کن</h3><p>برنامه هفتگی رو ببین و تمرینت رو شروع کن.</p></div></div>
+  </div>
+</section>
+
+<section class="about-brand section-wrap" id="about">
+  <div class="about-brand-copy">
+    <span class="eyebrow">ABOUT HAMFIT</span>
+    <h2>درباره <span>حام فیت</span></h2>
+    <p>حام فیت با رویکردی علمی و کاربردی کمک می‌کنه تمرینت رو بر اساس شرایط بدنی، هدف و امکاناتت بهتر برنامه‌ریزی کنی؛ از انتخاب حرکت تا شناخت عضلاتی که در هر تمرین درگیر می‌شن.</p>
+    <div class="founder-card">
+      <div class="founder-mark">دح</div>
+      <div>
+        <small>بنیان‌گذار حام فیت</small>
+        <h3>دکتر حامد خدائی</h3>
+        <p>دارای دکترای علوم ورزشی</p>
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="https://hamfit.ir" target="_blank" rel="noopener">وب‌سایت حام فیت <b>@hamfit.ir ↗</b></a>
+      <a href="https://instagram.com/dr.hamedkhodaie" target="_blank" rel="noopener">پیج دکتر حامد خدائی <b>@dr.hamedkhodaie ↗</b></a>
+    </div>
+  </div>
+  <div class="about-brand-visual">
+    <div class="about-logo">
+      <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت">
+      <strong>HAM<span>FIT</span></strong>
+      <small>FITNESS · SCIENCE · PERFORMANCE</small>
+    </div>
+    <span class="about-orbit"></span>
+  </div>
+</section>
+
+<section class="cta section-wrap" id="start">
+  <div class="cta-glow"></div>
+  <span class="eyebrow">وقتشه شروع کنی</span>
+  <h2>هدفت رو انتخاب کن.<br><span>بقیه مسیر با توئه.</span></h2>
+  <p>همین امروز اولین قدم رو برای ساختن نسخه قوی‌تر خودت بردار.</p>
+  <a class="button button-primary button-large" href="{% url 'accounts:register' %}">ساخت حساب کاربری <span>←</span></a>
+  <small>حام فیت؛ همراه مسیر تمرینی تو</small>
+</section>
+{% endblock %}

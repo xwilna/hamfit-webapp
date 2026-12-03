@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}آفلاین | حام فیت{% endblock %}
+{% block body_class %}offline-page{% endblock %}
+
+{% block content %}
+<section class="section-wrap" style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;">
+  <div style="font-size:64px;margin-bottom:16px;" aria-hidden="true">📡</div>
+  <h1 style="margin-bottom:12px;">شما آفلاین هستید</h1>
+  <p style="color:var(--muted);max-width:420px;line-height:1.9;margin-bottom:28px;">
+    اتصال اینترنت برقرار نیست. برخی صفحات و تمرین‌های قبلی ممکن است از حافظه در دسترس باشند،
+    اما ذخیره پیشرفت روی سرور امکان‌پذیر نیست.
+  </p>
+  <button class="button button-primary" type="button" onclick="location.reload()">تلاش مجدد</button>
+  <p style="margin-top:24px;font-size:12px;color:var(--muted);">
+    <a href="{% url 'core:home' %}">بازگشت به صفحه اصلی</a>
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7fbfc" id="themeColorMeta">
+  <meta name="description" content="{% block meta_description %}حام فیت | برنامه تمرینی هوشمند متناسب با بدن و هدف تو{% endblock %}">
+  <meta name="application-name" content="حام فیت">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="{% static 'manifest.json' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+  <title>{% block title %}حام فیت | HamFit{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme-light.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script>
+    (function() {
+      try {
+        var stored = localStorage.getItem('hamfit_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.content = theme === 'dark' ? '#080d12' : '#f7fbfc';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  {% block header %}
+  <header class="site-header">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="صفحه اصلی حام فیت">
+      <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="لوگوی حام فیت" width="48" height="48">
+      <span>HAM<span>FIT</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="ناوبری اصلی">
+      {% block nav_links %}
+      <a href="{% url 'core:home' %}#features">امکانات</a>
+      <a href="{% url 'core:home' %}#how-it-works">نحوه کار</a>
+      <a href="{% url 'core:home' %}#about">درباره حام فیت</a>
+      {% endblock %}
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم روشن/تاریک" title="تغییر تم">
+        <span class="theme-icon-light" aria-hidden="true">☀</span>
+        <span class="theme-icon-dark" aria-hidden="true">☾</span>
+      </button>
+      {% block header_actions %}
+      <a class="login-link" href="{% url 'accounts:login' %}">ورود</a>
+      <a class="button button-small button-primary" href="{% url 'accounts:register' %}">شروع رایگان <span>←</span></a>
+      {% endblock %}
+    </div>
+    <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" type="button">☰</button>
+  </header>
+  {% endblock %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="{% static 'images/hamfit-logo.jpeg' %}" alt="" width="36" height="36">
+      <div>
+        <strong>حام فیت</strong>
+        <small>تمرین هوشمند · نتیجه واقعی</small>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="لینک‌های پاورقی">
+      <a href="{% url 'core:about' %}">درباره ما</a>
+      <a href="{% url 'core:privacy' %}">حریم خصوصی</a>
+      <a href="{% url 'core:terms' %}">شرایط استفاده</a>
+      <a href="{% url 'core:cookies' %}">سیاست کوکی</a>
+    </nav>
+    <p class="footer-copy">© {% now "Y" %} حام فیت · تمامی حقوق محفوظ است.</p>
+  </footer>
+  {% endblock %}
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="offline-banner" class="offline-banner" hidden role="status">شما آفلاین هستید. برخی قابلیت‌ها محدود شده‌اند.</div>
+
+  <script src="{% static 'js/theme.js' %}"></script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('{% static "sw.js" %}').catch(function() {});
+      });
+    }
+  </script>
+</body>
+</html>
